@@ -15,3 +15,9 @@ Unity 的资产包不携带 UPM 项目清单。完整框架可能引用目标模
 在源版本修改并重新导出，在隔离的目标版本工程中导入。核对依赖、场景顺序和输入后端。运行实际 Player 构建，查看 BuildReport，并检查 APK 内包含目标 ABI 的原生库。没有连接设备时，将实机触摸验证保留为待验收。
 
 工程源码和提交留在工程仓库。这份记录只保存可跨项目复用的排查方法。
+
+## 切换输入模式后，编辑器和播放器序列化字段不一致
+
+Unity 6.0 的 URP 构建可能报 DebugActionDesc 字段不一致。若编辑器声明 buttonAction，而 Android Player 声明 axisTrigger，分别检查编辑器编译时的输入系统宏和 Player Settings 的有效值。切换输入后，在编辑器和 Player 都使用同一个后端，再执行构建。仅修改序列化设置可能需要重启编辑器。
+
+构建工具可在开始前检查 ENABLE_INPUT_SYSTEM 与 ENABLE_LEGACY_INPUT_MANAGER，发现配置和编辑器状态不一致时阻止构建并提示重启。验证需覆盖切换前、切换后和实际生成 APK。
